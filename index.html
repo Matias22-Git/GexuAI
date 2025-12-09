@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GexuAI – Copiloto de IA para GeneXus</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #11172a;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.12);
+      --accent: #22c55e;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #f9fafb, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      color: #0b1020;
+      font-weight: 800;
+      font-size: 22px;
+    }
+
+    .brand-text-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-text-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 32px;
+      align-items: center;
+      padding: 28px 20px;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, #1e293b, #020617 48%);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 40px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+      font-size: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker span {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: #bfdbfe;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-list {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .hero-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .bullet {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.7);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease-out;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #22c55e);
+      color: #0b1020;
+      box-shadow: 0 18px 35px rgba(15, 118, 110, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 40px rgba(15, 118, 110, 0.6);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.25);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(248, 250, 252, 0.6);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .hero-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      position: relative;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      border-radius: 26px;
+      padding: 18px 16px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      width: min(320px, 100%);
+    }
+
+    .badge-gexu {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-mascot {
+      margin-top: 26px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-mascot-placeholder {
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #f9fafb, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: #0b1020;
+      box-shadow: 0 20px 45px rgba(22, 163, 74, 0.7);
+    }
+
+    .hero-snippet {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 10px 12px;
+    }
+
+    .hero-snippet strong {
+      color: #e5e7eb;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section {
+      padding: 22px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(30, 64, 175, 0.35);
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .feature-card {
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      border-radius: 18px;
+      padding: 14px 12px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      font-size: 0.85rem;
+    }
+
+    .feature-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      background: radial-gradient(circle at 30% 20%, #bfdbfe, #3b82f6);
+      color: #020617;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .feature-text {
+      color: var(--muted);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    .benefit-pill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top left, #1d283a, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .benefit-pill span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 26px 20px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top, #1d4ed8, #0f172a 55%, #020617);
+      border: 1px solid rgba(191, 219, 254, 0.5);
+      box-shadow: 0 22px 40px rgba(30, 64, 175, 0.7);
+      margin-top: 6px;
+    }
+
+    .cta-section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .cta-section p {
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #60a5fa;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding: 22px 16px;
+      }
+
+      .features-grid,
+      .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .features-grid,
+      .benefits-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .page {
+        padding: 18px 12px 42px;
+      }
+
+      .section,
+      .cta-section {
+        padding: 18px 14px;
+      }
+
+      .hero-card {
+        padding: 14px 12px 12px;
+      }
+
+      .hero-mascot-placeholder {
+        width: 150px;
+        height: 150px;
+        font-size: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">G</div>
+        <div>
+          <div class="brand-text-title">GexuAI</div>
+          <div class="brand-text-sub">Copiloto de IA para GeneXus</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#integracion">Integración</a>
+        <a href="#cta">Probar</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span>Nuevo</span> Asistente de IA entrenado en GeneXus
+        </div>
+        <h1>
+          GexuAI, tu <span>copiloto inteligente</span> para proyectos GeneXus.
+        </h1>
+        <p>
+          Entendé procedimientos complejos, documentá automáticamente, analizá SQL
+          generado y resolvé errores de build con un asistente que realmente
+          entiende tu KB.
+        </p>
+        <ul class="hero-list">
+          <li><div class="bullet"></div>Explicación paso a paso de Procedures y Transactions.</li>
+          <li><div class="bullet"></div>Documentación y análisis de impacto de tu KB.</li>
+          <li><div class="bullet"></div>DevOps assistant: interpreta logs y propone soluciones.</li>
+        </ul>
+        <div class="hero-actions">
+          <a href="#cta" class="btn-primary">Solicitar acceso</a>
+          <a href="#funcionalidades" class="btn-ghost">Ver funcionalidades</a>
+        </div>
+        <div class="hero-note">Diseñado para equipos que trabajan todos los días con GeneXus.</div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="badge-gexu">
+            <span class="badge-dot"></span>
+            Gexu · Asistente en línea
+          </div>
+          <div class="hero-mascot">
+		  <img src="GexuAILogo.png" alt="Gexu, asistente de GexuAI" />
+		</div>
+
+          <div class="hero-snippet">
+            <strong>Gexu:</strong> Encontré 3 procedimientos que actualizan la tabla
+            <strong>BBDeposits</strong>. ¿Querés que te explique la navegación
+            y los riesgos de performance?
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="funcionalidades" class="section">
+        <div class="section-header">
+          <div class="section-kicker">Funcionalidades clave</div>
+          <div class="section-title">Todo lo que necesitás para entender tu KB.</div>
+          <div class="section-subtitle">
+            GexuAI combina análisis estático, contexto de KB y modelos de IA para
+            ayudarte en cada etapa del desarrollo.
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <div class="feature-title">Explicador de procedimientos</div>
+            <div class="feature-text">
+              Explicación paso a paso, tablas afectadas, parámetros de entrada/salida,
+              riesgos y sugerencias de mejora.
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <div class="feature-title">Documentación automática</div>
+            <div class="feature-text">
+              Generá documentación funcional y técnica a partir de código GeneXus,
+              SDTs y reglas, lista para compartir con tu equipo o clientes.
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <div class="feature-title">Impact Analysis</div>
+            <div class="feature-text">
+              Descubrí qué objetos usan una tabla o atributo, cómo se relacionan
+              módulos y qué impacto tienen tus cambios.
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">⚙️</div>
+            <div class="feature-title">Asistente DevOps</div>
+            <div class="feature-text">
+              Interpretá errores de build, fallos de MSBuild y problemas de deploy.
+              Recibí pasos concretos para solucionarlos.
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <div class="feature-title">SQL Analyzer</div>
+            <div class="feature-text">
+              Analizá SQL generado por GeneXus, detectá cuellos de botella y recibí recomendaciones de índices y navegación.
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <div class="feature-title">Asistente conversacional</div>
+            <div class="feature-text">
+              Hablá con Gexu en lenguaje natural: pedile explicaciones, resúmenes,
+              comparaciones y ayuda en tiempo real.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beneficios" class="section">
+        <div class="section-header">
+          <div class="section-kicker">Beneficios</div>
+          <div class="section-title">Más velocidad, menos fricción.</div>
+          <div class="section-subtitle">
+            Diseñado para equipos que mantienen proyectos grandes, código heredado
+            o múltiples KBs en paralelo.
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-pill"><span></span> Menos tiempo leyendo código</div>
+          <div class="benefit-pill"><span></span> Onboarding más rápido</div>
+          <div class="benefit-pill"><span></span> Menos errores en producción</div>
+          <div class="benefit-pill"><span></span> Documentación siempre al día</div>
+          <div class="benefit-pill"><span></span> Mejor comunicación con negocio</div>
+          <div class="benefit-pill"><span></span> Decisiones técnicas más claras</div>
+        </div>
+      </section>
+
+      <section id="integracion" class="section">
+        <div class="section-header">
+          <div class="section-kicker">Integración</div>
+          <div class="section-title">Encajado en tu stack actual.</div>
+          <div class="section-subtitle">
+            Usá GexuAI como bot, como API o integrado a tus flujos de automatización.
+          </div>
+        </div>
+
+        <ul class="hero-list">
+          <li><div class="bullet"></div> Integración con <strong>n8n</strong> para orquestar flujos con logs, builds y consultas a KB.</li>
+          <li><div class="bullet"></div> Bot en <strong>Telegram / WhatsApp</strong> para consultar tu KB desde cualquier lugar.</li>
+          <li><div class="bullet"></div> <strong>API HTTP</strong> para integrarlo en portales internos, dashboards o herramientas propias.</li>
+          <li><div class="bullet"></div> Roadmap: extensión directa al IDE de GeneXus y panel web de navegación visual.</li>
+        </ul>
+      </section>
+
+      <section id="cta" class="cta-section">
+        <h2>¿Listo para probar GexuAI en tu próximo proyecto GeneXus?</h2>
+        <p>
+          Empezá con un piloto interno: explicador de procedimientos, análisis de
+          impacto y asistente para errores de build. Dejá que Gexu trabaje a tu lado.
+        </p>
+        <div class="hero-actions" style="justify-content:center; margin-bottom:10px;">
+          <a href="mailto:contacto@gexuai.dev?subject=Quiero%20probar%20GexuAI"
+             class="btn-primary">Solicitar demo</a>
+          <a href="#funcionalidades" class="btn-ghost">Ver más detalles</a>
+        </div>
+        <div class="hero-note">
+          Podés adaptar este botón a tu propio formulario, link de WhatsApp o página de registro.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>GexuAI © 2025 — Plataforma de Inteligencia Artificial para GeneXus.</div>
+      <div>Creado por Matías Argañaraz.</div>
+    </footer>
+  </div>
+</body>
+</html>
